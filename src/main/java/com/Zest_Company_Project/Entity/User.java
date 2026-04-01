@@ -1,25 +1,37 @@
 package com.Zest_Company_Project.Entity;
 
-import com.Zest_Company_Project.Enum.Role;
 import jakarta.persistence.*;
-import lombok.*;
 
-@Entity
-@Getter
-@Setter
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CreationTimestamp;
+
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
+
+@Data
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
+@Entity
 @Table(name = "users")
-public class User {
+public class User
+{
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
-
-    private String username;
-
+    private String fullName;
+    @Column(unique = true)
+    private String email;
     private String password;
+    private String role;
+    @CreationTimestamp
+    private LocalDateTime createdAt;
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
 
-    @Enumerated(EnumType.STRING)
-    private Role role;
 }
