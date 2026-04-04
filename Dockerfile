@@ -5,10 +5,10 @@ FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /app
 
 # Copy the Maven/Gradle built JAR into the container
-COPY target/Zest_Company_Project-0.0.1-SNAPSHOT.jar app.jar
+COPY target/ProductManagementRestAPI.jar app.jar
 
 # Expose default Spring Boot port
-EXPOSE 8080
+EXPOSE 8082
 
 # Run the JAR
 ENTRYPOINT ["java","-jar","app.jar"]

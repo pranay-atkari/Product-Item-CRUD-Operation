@@ -128,6 +128,17 @@
 
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.1.2</version>
+				<configuration>
+					<forkCount>1</forkCount>           <!-- 1 fork ठेवा -->
+					<reuseForks>true</reuseForks>       <!-- forks reuse करा -->
+					<argLine>-Xms256m -Xmx512m -XX:MaxMetaspaceSize=256m</argLine>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
 				<configuration>
 					<annotationProcessorPaths>
